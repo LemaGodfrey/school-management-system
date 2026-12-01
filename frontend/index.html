@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="login-view" class="login-page">
+    <form id="login-form" class="login-card">
+      <div class="brand-mark">S</div>
+      <h1>School Portal</h1>
+      <p>Sign in to manage your school</p>
+      <label>Email<input id="email" type="email" value="admin@school.com" required></label>
+      <label>Password<input id="password" type="password" value="Admin@123" required></label>
+      <button type="submit">Sign in</button>
+      <div id="login-error" class="error"></div>
+    </form>
+  </section>
+
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark small">S</div><strong>SchoolMS</strong></div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard">⌂ <span>Dashboard</span></button>
+        <button class="nav-item" data-view="students">♙ <span>Students</span></button>
+        <button class="nav-item" data-view="teachers">♚ <span>Teachers</span></button>
+        <button class="nav-item" data-view="classes">▦ <span>Classes</span></button>
+        <button class="nav-item" data-view="attendance">✓ <span>Attendance</span></button>
+        <button class="nav-item" data-view="grades">★ <span>Grades</span></button>
+      </nav>
+    </aside>
+    <main>
+      <header><div><p class="eyebrow">School Management</p><h1 id="page-title">Dashboard</h1></div><div class="profile"><div class="avatar" id="avatar">A</div><div><strong id="user-name">Admin</strong><small id="user-role">Administrator</small></div><button id="logout" title="Log out">⏻</button></div></header>
+      <section id="content" class="content"></section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
