@@ -10,8 +10,13 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use('/api/auth', authRoutes);
-app.get('/api/health', (req, res) => {
-  res.json({ success: true, status: 'ok', service: 'School Management System API' });
+app.get('/api/health', async (req, res) => {
+  try {
+    await require('./config/db').query('SELECT 1');
+    res.json({ success: true, status: 'ok', service: 'School Management System API', database: 'connected' });
+  } catch (_) {
+    res.status(503).json({ success: false, status: 'degraded', service: 'School Management System API', database: 'disconnected' });
+  }
 });
 
 app.use('/api', apiRoutes);
@@ -25,6 +30,9 @@ app.use((error, req, res, next) => {
   console.error(error);
   if (error.code === 'ER_DUP_ENTRY') {
     return res.status(409).json({ success: false, message: 'A record with that value already exists' });
+  }
+  if (error.code === 'ECONNREFUSED' || error.code === 'ER_ACCESS_DENIED_ERROR' || error.code === 'ER_BAD_DB_ERROR') {
+    return res.status(503).json({ success: false, message: 'Database unavailable. Check MySQL and backend/.env configuration.' });
   }
   res.status(500).json({ success: false, message: 'Internal server error' });
 });

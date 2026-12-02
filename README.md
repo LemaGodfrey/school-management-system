@@ -25,14 +25,24 @@ A full-stack school management application with authentication, role-based acces
 
 Default administrator: `admin@school.com` / `Admin@123`
 
+## Features
+
+- Role-based authentication (admin / teacher / student) with JWT.
+- Dashboard with live counts (students, teachers, classes, subjects, present today).
+- Manage students and teachers (add / delete) with linked user accounts.
+- Manage classes and subjects (add / delete).
+- Daily attendance register with class and date filters.
+- Assessment and grade entry with marks-range validation.
+- Searchable student directory, role-aware navigation, and responsive layout.
+
 ## API
 
 - `POST /api/auth/login`
 - `GET /api/dashboard`
-- `GET|POST /api/classes`
-- `GET|POST /api/subjects`
-- `GET|POST /api/students`
-- `GET|POST /api/teachers`
+- `GET|POST /api/classes`, `PUT|DELETE /api/classes/:id`
+- `GET|POST /api/subjects`, `PUT|DELETE /api/subjects/:id`
+- `GET|POST /api/students`, `DELETE /api/students/:id`
+- `GET|POST /api/teachers`, `DELETE /api/teachers/:id`
 - `GET|POST /api/attendance`
 - `GET /api/grades`
 - `POST /api/assessments`
